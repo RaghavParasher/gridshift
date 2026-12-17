@@ -18,6 +18,7 @@ export function MicrogridDiagram({
   const charging = step.batteryChargeKw > 0.5;
   const discharging = step.batteryDischargeKw > 0.5;
   const importing = step.gridImportKw > 0.5;
+  const socFillWidth = Math.max(0, Math.min(144, Math.round((step.socPct / 100) * 144)));
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-[#0c1220] p-4">
@@ -38,60 +39,60 @@ export function MicrogridDiagram({
         )}
       </div>
 
-      {/* Responsive Schematic with SVG Flow Lines */}
+      {/* Responsive Schematic with Edge-Aligned SVG Flow Lines */}
       <div className="relative rounded-xl border border-slate-800/80 bg-[#070b12] p-4 overflow-hidden">
         <svg
-          viewBox="0 0 640 240"
-          className="w-full h-52 sm:h-60"
+          viewBox="0 0 640 246"
+          className="w-full h-56 sm:h-64"
           aria-label="Microgrid live power flow diagram"
         >
-          {/* Connection Lines */}
-          {/* Solar -> Hub (320,120) */}
+          {/* Connection Lines (drawn first, exact edge-to-edge coordinates) */}
+          {/* Solar (right edge 152,55) -> Hub (288,110) */}
           <line
-            x1="120"
-            y1="56"
-            x2="280"
-            y2="120"
+            x1="152"
+            y1="55"
+            x2="288"
+            y2="110"
             stroke={solarActive ? "#f59e0b" : "#1e293b"}
             strokeWidth={solarActive ? 3.5 : 2}
             className={solarActive ? "animate-power-flow" : ""}
           />
-          {/* Wind -> Hub */}
+          {/* Wind (right edge 152,183) -> Hub (288,128) */}
           <line
-            x1="120"
-            y1="184"
-            x2="280"
-            y2="120"
+            x1="152"
+            y1="183"
+            x2="288"
+            y2="128"
             stroke={windActive ? "#06b6d4" : "#1e293b"}
             strokeWidth={windActive ? 3.5 : 2}
             className={windActive ? "animate-power-flow" : ""}
           />
-          {/* Hub <-> Battery */}
+          {/* Hub bottom (320,152) <-> Battery top (320,178) */}
           <line
             x1="320"
-            y1="120"
+            y1="152"
             x2="320"
-            y2="188"
+            y2="178"
             stroke={charging ? "#10b981" : discharging ? "#38bdf8" : "#1e293b"}
             strokeWidth={charging || discharging ? 3.5 : 2}
             className={charging || discharging ? "animate-power-flow" : ""}
           />
-          {/* Hub -> Load */}
+          {/* Hub right (352,110) -> Campus Load left (456,66) */}
           <line
-            x1="360"
-            y1="120"
-            x2="510"
-            y2="72"
+            x1="352"
+            y1="110"
+            x2="456"
+            y2="66"
             stroke="#10b981"
             strokeWidth={3.5}
             className="animate-power-flow"
           />
-          {/* Utility Grid -> Load */}
+          {/* Utility Grid top (540,168) -> Campus Load bottom (540,100) */}
           <line
-            x1="520"
-            y1="176"
-            x2="520"
-            y2="108"
+            x1="540"
+            y1="168"
+            x2="540"
+            y2="100"
             stroke={importing ? "#f43f5e" : "#1e293b"}
             strokeWidth={importing ? 3.5 : 2}
             className={importing ? "animate-power-flow" : ""}
@@ -100,7 +101,7 @@ export function MicrogridDiagram({
           {/* Center Clean Microgrid Bus */}
           <circle
             cx="320"
-            cy="120"
+            cy="118"
             r="34"
             fill="#0f172a"
             stroke="#10b981"
@@ -108,7 +109,7 @@ export function MicrogridDiagram({
           />
           <text
             x="320"
-            y="116"
+            y="114"
             textAnchor="middle"
             className="fill-emerald-300 text-[10px] font-mono font-bold"
           >
@@ -116,7 +117,7 @@ export function MicrogridDiagram({
           </text>
           <text
             x="320"
-            y="131"
+            y="129"
             textAnchor="middle"
             className="fill-white text-[11px] font-mono font-bold"
           >
@@ -159,25 +160,34 @@ export function MicrogridDiagram({
             {step.windKw} kW
           </text>
 
-          {/* Battery Node */}
+          {/* Battery Node with Live SoC Bar */}
           <rect
             x="236"
             y="178"
             width="168"
-            height="54"
+            height="62"
             rx="12"
             fill="#0f172a"
             stroke={charging ? "#10b981" : discharging ? "#38bdf8" : "#334155"}
             strokeWidth="1.5"
           />
-          <text x="320" y="198" textAnchor="middle" className="fill-slate-300 text-[10px] font-semibold">
+          <text x="320" y="197" textAnchor="middle" className="fill-slate-300 text-[10px] font-semibold">
             BESS ({batteryCapacityKwh} kWh) · {step.socPct}% SoC
           </text>
+          <rect x="248" y="204" width="144" height="6" rx="3" fill="#1e293b" />
+          <rect
+            x="248"
+            y="204"
+            width={socFillWidth}
+            height="6"
+            rx="3"
+            fill={charging ? "#10b981" : discharging ? "#38bdf8" : "#64748b"}
+          />
           <text
             x="320"
-            y="218"
+            y="228"
             textAnchor="middle"
-            className={`text-[12px] font-mono font-bold ${
+            className={`text-[11px] font-mono font-bold ${
               charging
                 ? "fill-emerald-300"
                 : discharging
@@ -195,7 +205,7 @@ export function MicrogridDiagram({
           {/* Campus Load Node */}
           <rect
             x="456"
-            y="34"
+            y="32"
             width="168"
             height="68"
             rx="12"
@@ -203,17 +213,17 @@ export function MicrogridDiagram({
             stroke="#10b981"
             strokeWidth="1.5"
           />
-          <text x="540" y="58" textAnchor="middle" className="fill-emerald-300 text-[11px] font-semibold">
+          <text x="540" y="56" textAnchor="middle" className="fill-emerald-300 text-[11px] font-semibold">
             CAMPUS + EV LOAD
           </text>
-          <text x="540" y="81" textAnchor="middle" className="fill-white text-[14px] font-mono font-bold">
+          <text x="540" y="79" textAnchor="middle" className="fill-white text-[14px] font-mono font-bold">
             {step.loadKw} kW
           </text>
 
           {/* Utility Grid Node */}
           <rect
             x="456"
-            y="166"
+            y="168"
             width="168"
             height="62"
             rx="12"
@@ -223,7 +233,7 @@ export function MicrogridDiagram({
           />
           <text
             x="540"
-            y="189"
+            y="191"
             textAnchor="middle"
             className={`text-[11px] font-semibold ${
               importing ? "fill-rose-300" : "fill-slate-400"
@@ -233,7 +243,7 @@ export function MicrogridDiagram({
           </text>
           <text
             x="540"
-            y="211"
+            y="213"
             textAnchor="middle"
             className={`text-[13px] font-mono font-bold ${
               importing ? "fill-rose-200" : "fill-emerald-400"

@@ -329,6 +329,15 @@ function buildRecommendation(
     }
   }
 
+  if (best.extraCo2SavedKg <= 0.1 && best.extraCostSavedUsd <= 0.05) {
+    return {
+      title: "Near-Optimal Microgrid Sizing",
+      detail: "Current solar, wind, and battery capacities already serve clean demand efficiently.",
+      extraCo2SavedKg: 0,
+      extraCostSavedUsd: 0
+    };
+  }
+
   return best;
 }
 

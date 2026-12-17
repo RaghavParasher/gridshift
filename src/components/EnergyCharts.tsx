@@ -66,14 +66,14 @@ export function EnergyCharts({
 
         <div className="mt-4">
           <div
-            className="grid gap-1 items-end h-44 pt-3 border-b border-slate-800 pb-1"
+            className="grid gap-1 h-40 pt-2 border-b border-slate-800 pb-1"
             style={{ gridTemplateColumns: "repeat(24, minmax(0, 1fr))" }}
           >
             {hourly.map((h) => {
               const solarPct = Math.round((h.solarKw / maxKw) * 100);
               const windPct = Math.round((h.windKw / maxKw) * 100);
               const gridPct = Math.round((h.gridImportKw / maxKw) * 100);
-              const loadPct = Math.min(100, Math.round((h.loadKw / maxKw) * 100));
+              const loadPct = Math.min(98, Math.round((h.loadKw / maxKw) * 100));
               const isSelected = h.hour === selectedHour;
 
               return (
@@ -82,27 +82,27 @@ export function EnergyCharts({
                   type="button"
                   onClick={() => onSelectHour(h.hour)}
                   title={`${h.label} | Load: ${h.loadKw}kW | Solar: ${h.solarKw}kW | Wind: ${h.windKw}kW | Grid: ${h.gridImportKw}kW | SoC: ${h.socPct}%`}
-                  className={`relative flex flex-col justify-end h-full rounded-t transition ${
+                  className={`relative h-full rounded-t transition ${
                     isSelected ? "bg-slate-800/70 ring-1 ring-emerald-400/70" : "hover:bg-slate-800/35"
                   }`}
                 >
-                  {/* Stacked bars */}
-                  <div className="w-full flex flex-col-reverse items-center px-[1px]">
+                  {/* Stacked bars using unified 0..100% scale */}
+                  <div className="absolute inset-x-[1px] bottom-0 top-0 flex flex-col-reverse justify-start">
                     {h.solarKw > 0 && (
                       <div
-                        style={{ height: `${Math.max(2, Math.round(solarPct * 1.35))}px` }}
+                        style={{ height: `${Math.max(2, solarPct)}%` }}
                         className="w-full bg-amber-400/85 rounded-b-[1px]"
                       />
                     )}
                     {h.windKw > 0 && (
                       <div
-                        style={{ height: `${Math.max(2, Math.round(windPct * 1.35))}px` }}
+                        style={{ height: `${Math.max(2, windPct)}%` }}
                         className="w-full bg-cyan-400/85"
                       />
                     )}
                     {h.gridImportKw > 0 && (
                       <div
-                        style={{ height: `${Math.max(2, Math.round(gridPct * 1.35))}px` }}
+                        style={{ height: `${Math.max(2, gridPct)}%` }}
                         className="w-full bg-rose-500/80 rounded-t-[1px]"
                       />
                     )}
@@ -111,13 +111,13 @@ export function EnergyCharts({
                   {/* Load dot marker */}
                   <span
                     style={{ bottom: `${loadPct}%` }}
-                    className="pointer-events-none absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-emerald-300 shadow"
+                    className="pointer-events-none absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-emerald-300 shadow"
                   />
 
                   {/* SoC dot marker */}
                   <span
                     style={{ bottom: `${Math.min(98, Math.round(h.socPct))}%` }}
-                    className="pointer-events-none absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-sky-300 bg-[#070b12]"
+                    className="pointer-events-none absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full border border-sky-300 bg-[#070b12]"
                   />
                 </button>
               );

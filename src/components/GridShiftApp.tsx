@@ -234,6 +234,26 @@ export function GridShiftApp() {
 
             <label className="block space-y-1">
               <div className="flex justify-between">
+                <span className="text-slate-300 font-medium">Initial Battery SoC</span>
+                <span className="font-mono font-semibold text-white">
+                  {config.initialSocPct}%
+                </span>
+              </div>
+              <input
+                type="range"
+                min={10}
+                max={100}
+                step={5}
+                value={config.initialSocPct}
+                onChange={(e) =>
+                  setConfig((c) => ({ ...c, initialSocPct: Number(e.target.value) }))
+                }
+                className="w-full accent-sky-400"
+              />
+            </label>
+
+            <label className="block space-y-1">
+              <div className="flex justify-between">
                 <span className="text-slate-300 font-medium">EV Fleet Chargers</span>
                 <span className="font-mono font-semibold text-white">
                   {config.evChargersCount} chargers
