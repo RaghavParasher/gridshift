@@ -4,14 +4,12 @@
 
 **Interactive 24-Hour Clean-Energy Microgrid & Carbon-Aware Dispatch Simulator**
 
-Built for **STEM For Tomorrow 2026** — *Track: Environmental Science & Sustainability*
-
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-gridshiftt.netlify.app-10B981?style=for-the-badge&logo=netlify&logoColor=white)](https://gridshiftt.netlify.app/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-RaghavParasher%2Fgridshift-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RaghavParasher/gridshift)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**Launch Live Simulator**](https://gridshiftt.netlify.app/) · [**2-Min Demo Script**](./DEMO_SCRIPT.md) · [**STEM Equations**](#stem-physical-models--equations) · [**Run Locally**](#quick-start)
+[**Launch Live Simulator**](https://gridshiftt.netlify.app/) · [**STEM Equations**](#stem-physical-models--equations) · [**Run Locally**](#quick-start)
 
 </div>
 
@@ -112,9 +110,8 @@ gridshift/
 │   └── lib/sim/
 │       ├── microgrid.ts                # PV/Wind/Load models, BESS dispatch & upgrade advisor
 │       └── types.ts                    # Simulation interfaces
-├── tests/
-│   └── gridshift.test.ts               # 5 unit tests for physics bounds & dispatch savings
-└── DEMO_SCRIPT.md                      # 2:30 hackathon walkthrough script
+└── tests/
+    └── gridshift.test.ts               # 5 unit tests for physics bounds & dispatch savings
 ```
 
 ---
@@ -127,6 +124,6 @@ Built with **Next.js 15**, **React 19**, **TypeScript**, **Tailwind CSS**, and *
 
 <div align="center">
 
-Built for **STEM For Tomorrow 2026** · [Live Simulator](https://gridshiftt.netlify.app/) · [Source Code](https://github.com/RaghavParasher/gridshift)
+[Live Simulator](https://gridshiftt.netlify.app/) · [Source Code](https://github.com/RaghavParasher/gridshift)
 
 </div>
